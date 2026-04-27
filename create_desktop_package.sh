@@ -1,12 +1,12 @@
 #!/bin/bash
-# Creates desktop distribution package for Excel Reconciler
+# Creates Claude Desktop skill package (for app skill upload)
 
-PACKAGE_NAME="excel-reconciler-desktop"
+PACKAGE_NAME="excel-reconciler"
 VERSION="1.0.0"
-OUTPUT_FILE="${PACKAGE_NAME}-${VERSION}.zip"
+OUTPUT_FILE="${PACKAGE_NAME}-desktop-${VERSION}.zip"
 
 echo "========================================"
-echo "Creating Desktop Package"
+echo "Creating Claude Desktop Skill Package"
 echo "========================================"
 echo ""
 
@@ -19,23 +19,60 @@ fi
 # Create temporary directory
 TEMP_DIR=$(mktemp -d)
 PACKAGE_DIR="$TEMP_DIR/$PACKAGE_NAME"
-mkdir -p "$PACKAGE_DIR"
+mkdir -p "$PACKAGE_DIR/scripts"
 
-echo "Copying files..."
+echo "Copying skill files..."
 
-# Copy desktop files
-cp desktop/reconcile_excel.py "$PACKAGE_DIR/"
-cp desktop/install_dependencies.bat "$PACKAGE_DIR/"
-cp desktop/install_dependencies.sh "$PACKAGE_DIR/"
-cp desktop/run_reconciler.bat "$PACKAGE_DIR/"
-cp desktop/run_reconciler.sh "$PACKAGE_DIR/"
-cp desktop/README_DESKTOP.md "$PACKAGE_DIR/README.md"
-
-# Copy license
+# Copy skill essentials for Claude Desktop
+cp SKILL.md "$PACKAGE_DIR/"
+cp scripts/reconcile_excel.py "$PACKAGE_DIR/scripts/"
+cp requirements.txt "$PACKAGE_DIR/"
 cp LICENSE "$PACKAGE_DIR/"
 
-# Make shell scripts executable
-chmod +x "$PACKAGE_DIR"/*.sh
+# Create installation README for Claude Desktop
+cat > "$PACKAGE_DIR/README.md" <<'EOF'
+# Excel Reconciler - Claude Desktop Skill
+
+Cell-by-cell Excel comparison skill for Claude Desktop.
+
+## Installation in Claude Desktop
+
+1. **Download this ZIP** (excel-reconciler-desktop-1.0.0.zip)
+2. **Open Claude Desktop** app
+3. **Upload skill:**
+   - Click Skills menu
+   - Select "Upload Skill"
+   - Choose this ZIP file
+4. **Install dependencies:**
+   ```bash
+   pip install pandas openpyxl tqdm
+   ```
+
+## Usage
+
+Once installed, Claude Desktop can help you:
+- Compare Excel files cell-by-cell
+- Identify discrepancies and variances
+- Generate formatted reconciliation reports
+
+Example:
+```
+You: Compare /path/to/file1.xlsx and /path/to/file2.xlsx
+
+Claude: [Uses excel-reconciler skill to run comparison and analyze results]
+```
+
+## Requirements
+
+- Python 3.8+
+- pandas >= 2.0.0
+- openpyxl >= 3.1.0
+- tqdm >= 4.65.0
+
+## License
+
+MIT License - See LICENSE file
+EOF
 
 echo "Creating ZIP archive..."
 
@@ -55,5 +92,5 @@ echo ""
 echo "Contents:"
 unzip -l "$OUTPUT_FILE"
 echo ""
-echo "Users can download this ZIP file, extract it,"
-echo "and follow the README.md instructions inside."
+echo "For Claude Desktop app skill upload."
+echo "Users upload this ZIP via Skills > Upload Skill menu."

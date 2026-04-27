@@ -18,42 +18,60 @@ A powerful cell-by-cell comparison tool for Excel files that generates detailed,
 
 ## Installation
 
-Choose the installation method that works best for you:
+Three ways to use Excel Reconciler:
 
-### Option 1: Desktop Users (Easiest)
+### Option 1: Claude Desktop Skill Upload
 
-**Download the desktop package** - no command line needed!
+**Upload as skill to Claude Desktop app:**
 
-1. Download the `excel-reconciler-desktop.zip` file
-2. Extract the ZIP file to a folder
-3. Follow instructions in `desktop/README_DESKTOP.md`
-4. Double-click `install_dependencies.bat` (Windows) or `install_dependencies.sh` (Mac/Linux)
-5. Use `run_reconciler.bat` or `run_reconciler.sh` to compare files
+1. Download `excel-reconciler-desktop-1.0.0.zip` from [Releases](https://github.com/funkydonkey/excel-reconciler/releases)
+2. Open Claude Desktop app
+3. Skills menu → Upload Skill → Select ZIP
+4. Install Python dependencies: `pip install pandas openpyxl tqdm`
 
-Perfect for: Non-technical users, business analysts, accountants
+**Perfect for:** Claude Desktop users who want AI-assisted Excel reconciliation
 
-### Option 2: CLI Users (Developers)
+### Option 2: Claude Code Skill
 
-**Install via command line:**
+**Install as Claude Code skill:**
 
 ```bash
-# Clone or download this repository
-git clone https://github.com/yourusername/excel-reconciler.git
+# Download and install
+curl -L -O https://github.com/funkydonkey/excel-reconciler/releases/download/v1.0.0/excel-reconciler-skill-v1.0.0.tar.gz
+tar -xzf excel-reconciler-skill-v1.0.0.tar.gz
+cd excel-reconciler
+./install-skill.sh
+```
+
+**Perfect for:** Claude Code CLI users, automated workflows
+
+### Option 3: Standalone CLI
+
+**Use directly without Claude:**
+
+```bash
+# Clone repository
+git clone https://github.com/funkydonkey/excel-reconciler.git
 cd excel-reconciler
 
 # Install dependencies
 pip install -r requirements.txt
 ```
 
-Perfect for: Developers, data engineers, automation workflows
+**Perfect for:** Scripts, automation, CI/CD pipelines
 
 ## Usage
 
-### Desktop Users
+### With Claude (Desktop or Code)
 
-Double-click the run script and follow the prompts. See `desktop/README_DESKTOP.md` for detailed instructions.
+Just ask Claude to compare files:
+```
+"Compare /path/to/file1.xlsx and /path/to/file2.xlsx"
+```
 
-### CLI Users - Basic Usage
+Claude will run reconciliation and explain results.
+
+### Standalone CLI Usage
 
 ```bash
 python scripts/reconcile_excel.py \
