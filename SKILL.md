@@ -1,6 +1,6 @@
 ---
 name: excel-reconciler
-description: Reconciles two Excel files cell by cell and reports discrepancies. Use when comparing two Excel files with similar structures (same rows and column names) to identify differences in cell values.
+description: Use when user needs to compare two Excel files cell-by-cell to identify discrepancies, validate data migrations, verify transformations, or reconcile financial reports. Handles numeric differences, missing cells, and type mismatches with detailed variance descriptions.
 ---
 
 # Excel Reconciler Skill
