@@ -14,28 +14,6 @@ This skill provides functionality to compare two Excel files cell by cell and ge
 - Both Excel files must be in .xlsx or .xls format
 - Files should have matching sheet names
 
-## Installation
-
-### For Desktop Users (Non-Technical)
-
-1. Download the `excel-reconciler-desktop.zip` package
-2. Extract to a folder
-3. Run `install_dependencies.bat` (Windows) or `install_dependencies.sh` (Mac/Linux)
-4. Use `run_reconciler.bat` or `run_reconciler.sh` to compare files
-5. See `desktop/README_DESKTOP.md` for detailed instructions
-
-### For CLI Users (Developers)
-
-```bash
-cd /path/to/excel-reconciler
-pip install -r requirements.txt
-```
-
-Or install dependencies manually:
-```bash
-pip install pandas>=2.0.0 openpyxl>=3.1.0 tqdm>=4.65.0
-```
-
 ## Usage
 
 To use this skill, you will run the `reconcile_excel.py` script located in the `scripts/` directory of this skill. The script requires several command-line arguments:
