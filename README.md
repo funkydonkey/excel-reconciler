@@ -15,7 +15,7 @@ A Claude skill for cell-by-cell comparison of Excel files that generates detaile
 
 ### Option 1: Claude Desktop
 
-1. Download `excel-reconciler-desktop-1.0.0.zip` from [Releases](https://github.com/funkydonkey/excel-reconciler/releases)
+1. Download `excel-reconciler-desktop-1.0.0.zip` from [Here]([https://github.com/funkydonkey/excel-reconciler/releases](https://github.com/funkydonkey/excel-reconciler/blob/e6ae8b0fcc5a5ef7c532c289a78a6bb3a5462346/excel-reconciler-desktop-1.0.0.zip))
 2. Open Claude Desktop → Skills → Upload Skill → select the ZIP
 3. Install Python dependencies: `pip install pandas openpyxl tqdm`
 
